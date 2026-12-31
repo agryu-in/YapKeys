@@ -5,6 +5,15 @@ An Android keyboard with **offline voice typing**. You talk, it types, and nothi
 YapKeys is based on [HeliBoard](https://github.com/HeliBorg/HeliBoard) 4.1. The changes were made in December 2026. It is a separate project and not made or supported by the HeliBoard team, so please report problems [here](https://github.com/agryu-in/YapKeys/issues), not there.
 
 <p>
+<img src="docs/theme-honey.png" width="49%" alt="Floating keyboard in yellow and red, the Honey design">
+<img src="docs/theme-night-cat.png" width="49%" alt="Floating keyboard in dark grey and pink, the Night cat design">
+<img src="docs/theme-black-mint.png" width="49%" alt="Floating keyboard in black with a mint enter key">
+<img src="docs/theme-brown.png" width="49%" alt="Floating keyboard in brown with a blue enter key">
+</p>
+
+The Design page, where all of this is made:
+
+<p>
 <img src="docs/design-colours.png" width="49%" alt="Colouring the letter keys with a grid of shades beside the live keyboard">
 <img src="docs/design-web.png" width="49%" alt="Ready-made designs, and a spider web on the pressed space bar">
 </p>
