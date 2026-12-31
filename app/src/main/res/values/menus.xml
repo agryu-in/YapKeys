@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="menu_design" translatable="false">Design</string>
+    <string name="menu_typing" translatable="false">Typing</string>
+    <string name="menu_make_it_yours" translatable="false">Make it yours</string>
+    <string name="menu_more" translatable="false">More</string>
+    <string name="menu_themes" translatable="false">Themes</string>
+    <string name="menu_colors" translatable="false">Colours</string>
+    <string name="menu_keys" translatable="false">Keys</string>
+    <string name="menu_effects" translatable="false">Press effects</string>
+    <string name="menu_layout" translatable="false">Layout</string>
+    <string name="menu_text_icons" translatable="false">Text and icons</string>
+    <string name="menu_correction" translatable="false">Suggestions and correction</string>
+    <string name="menu_correction_about" translatable="false">Words above the keys, fixing mistakes, spaces</string>
+    <string name="menu_gestures" translatable="false">Gestures</string>
+    <string name="menu_gestures_about" translatable="false">Swipes with two or three fingers, space bar, delete key</string>
+    <string name="menu_gesture_typing_about" translatable="false">Write words by sliding over the letters</string>
+    <string name="menu_touch" translatable="false">Touch and feedback</string>
+    <string name="menu_touch_about" translatable="false">Pop-up, vibration, sound, long press</string>
+    <string name="menu_keys_symbols" translatable="false">Keys and symbols</string>
+    <string name="menu_keys_symbols_about" translatable="false">Hints, number row, extra keys, currency</string>
+    <string name="menu_emoji_clipboard" translatable="false">Emoji and clipboard</string>
+    <string name="menu_emoji_clipboard_about" translatable="false">Emoji suggestions and search, copied texts</string>
+    <string name="menu_statistics" translatable="false">Typing statistics</string>
+    <string name="menu_backup_advanced" translatable="false">Backup and advanced</string>
+    <string name="menu_hints_popups" translatable="false">Hints and pop-up keys</string>
+    <string name="menu_number_row" translatable="false">Number row</string>
+    <string name="menu_symbols" translatable="false">Symbols</string>
+    <string name="menu_switch_back" translatable="false">Back to the letters</string>
+    <string name="menu_vibration_sound" translatable="false">Vibration and sound</string>
+    <string name="menu_layouts_about" translatable="false">Change the symbols, numpad and other extra pages</string>
+    <string name="learn_words" translatable="false">Learn my words</string>
+    <string name="learn_words_about" translatable="false">New words, names, short forms and your own spellings are suggested after you typed them twice and saved in your personal dictionary after three times, or at once if you tap them above the keys. To remove a word, hold it above the keys and tap the bin.</string>
+    <string name="emoji_search_clear" translatable="false">Clear the search</string>
+    <string name="emoji_search_no_dictionary" translatable="false">Searching needs an emoji dictionary, see Dictionaries</string>
+</resources>

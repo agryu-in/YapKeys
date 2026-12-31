@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="look_keyboard" translatable="false">Keyboard</string>
+    <string name="look_normal" translatable="false">Normal</string>
+    <string name="look_floating" translatable="false">Floating</string>
+    <string name="look_day_night" translatable="false">Day and night</string>
+    <string name="look_same_colors" translatable="false">Same colours</string>
+    <string name="look_different_colors" translatable="false">Different colours</string>
+    <string name="look_own_colors" translatable="false">Own colours…</string>
+    <string name="look_direction_note" translatable="false">Layout and key height are kept separately for portrait and landscape.</string>
+    <string name="look_category_space" translatable="false">Space around the keys</string>
+    <string name="look_category_text" translatable="false">Text on the keys</string>
+    <string name="look_category_emoji" translatable="false">Emoji</string>
+    <string name="look_key_style" translatable="false">Key style</string>
+    <string name="look_filled" translatable="false">Filled keys</string>
+    <string name="look_letters_only" translatable="false">Letters only</string>
+    <string name="look_number_row" translatable="false">Number row</string>
+    <string name="look_on" translatable="false">On</string>
+    <string name="look_off" translatable="false">Off</string>
+    <string name="look_mic" translatable="false">Mic button</string>
+    <string name="look_mic_top" translatable="false">Top bar</string>
+    <string name="look_mic_space" translatable="false">Next to space</string>
+    <string name="look_layout" translatable="false">Layout</string>
+    <string name="look_split" translatable="false">Split</string>
+    <string name="look_key_height" translatable="false">Key height</string>
+    <string name="look_corners" translatable="false">Corner roundness</string>
+    <string name="look_gap" translatable="false">Gap between keys</string>
+    <string name="look_letter" translatable="false">Letter size</string>
+    <string name="look_floating_corners" translatable="false">Floating keyboard corners</string>
+    <string name="look_reset" translatable="false">Back to my look</string>
+    <string name="floating_move" translatable="false">Move keyboard</string>
+    <string name="floating_resize" translatable="false">Resize keyboard</string>
+    <string name="floating_close" translatable="false">Close keyboard</string>
+    <string name="theme_name_black_mint" translatable="false" tools:keep="@string/theme_name_black_mint">Black mint</string>
+    <string name="theme_name_graphite" translatable="false" tools:keep="@string/theme_name_graphite">Graphite</string>
+    <string name="theme_name_midnight" translatable="false" tools:keep="@string/theme_name_midnight">Midnight</string>
+    <string name="theme_name_deep_violet" translatable="false" tools:keep="@string/theme_name_deep_violet">Deep violet</string>
+    <string name="theme_name_emerald" translatable="false" tools:keep="@string/theme_name_emerald">Emerald</string>
+    <string name="theme_name_wine" translatable="false" tools:keep="@string/theme_name_wine">Wine</string>
+    <string name="theme_name_soft_light" translatable="false" tools:keep="@string/theme_name_soft_light">Soft light</string>
+    <string name="theme_name_warm_sand" translatable="false" tools:keep="@string/theme_name_warm_sand">Warm sand</string>
+    <string name="try_keyboard" translatable="false">Open the keyboard to try it</string>
+    <string name="try_keyboard_here" translatable="false">Try the keyboard here</string>
+    <string name="home_title" translatable="false">Home</string>
+    <string name="voice_tab" translatable="false">Voice</string>
+    <string name="home_your_theme" translatable="false">Your theme. Tap to change it.</string>
+    <string name="look_field" translatable="false">Tap the keys to type here</string>
+    <string name="look_all_colors" translatable="false">All colours</string>
+    <string name="look_add_picture" translatable="false">Add a picture</string>
+    <string name="look_remove_picture" translatable="false">Remove this picture</string>
+    <string name="look_remove_picture_question" translatable="false">Remove this picture and its theme? This cannot be undone.</string>
+    <string name="look_picture_failed" translatable="false">That file is not a picture</string>
+    <string name="look_size" translatable="false">Size and shape</string>
+    <string name="look_bottom_row" translatable="false">Bottom row height</string>
+    <string name="look_bottom_space" translatable="false">Space below the keys</string>
+    <string name="look_side_space" translatable="false">Space at the sides</string>
+    <string name="look_split_space" translatable="false">Space between the halves</string>
+    <string name="look_hint_size" translatable="false">Hint size</string>
+    <string name="look_emoji_size" translatable="false">Emoji size</string>
+    <string name="look_direction_note_floating" translatable="false">The floating keyboard has the same size in portrait and landscape. The layout is kept separately.</string>
+    <string name="look_transparency" translatable="false">Key transparency, %</string>
+    <string name="look_save_style" translatable="false">Save as keyboard style</string>
+    <string name="look_save_style_note" translatable="false">Keeps this picture with all design settings, except your own fonts. Choosing the style brings them back. With the same name, the style is updated.</string>
+    <string name="look_style_name" translatable="false">Name</string>
+    <string name="look_style_saved" translatable="false">Saved as %s</string>
+    <string name="look_style_not_saved" translatable="false">Could not be saved</string>
+    <string name="look_adjust_picture" translatable="false">Adjust the picture</string>
+    <string name="look_adjust_note" translatable="false">Move it with one finger, zoom with two. The frame is your keyboard as it is now.</string>
+    <string name="look_zoom" translatable="false">Zoom</string>
+    <string name="look_fit_reset" translatable="false">Reset</string>
+    <string name="swipe_copy_all" translatable="false">Copy everything</string>
+    <string name="swipe_popup" translatable="false">Pop-up keyboard</string>
+    <string name="theme_name_design_honey" translatable="false" tools:keep="@string/theme_name_design_honey">Honey</string>
+    <string name="theme_name_design_night_cat" translatable="false" tools:keep="@string/theme_name_design_night_cat">Night cat</string>
+    <string name="theme_name_design_web" translatable="false" tools:keep="@string/theme_name_design_web">Web</string>
+    <string name="theme_name_design_neon" translatable="false" tools:keep="@string/theme_name_design_neon">Neon</string>
+    <string name="theme_name_design_strawberry" translatable="false" tools:keep="@string/theme_name_design_strawberry">Strawberry</string>
+    <string name="theme_name_design_arcade" translatable="false" tools:keep="@string/theme_name_design_arcade">Arcade</string>
+    <string name="theme_name_design_deep_sea" translatable="false" tools:keep="@string/theme_name_design_deep_sea">Deep sea</string>
+    <string name="theme_name_design_paper" translatable="false" tools:keep="@string/theme_name_design_paper">Paper</string>
+</resources>

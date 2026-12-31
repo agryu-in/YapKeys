@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="stats_screen" translatable="false">Typing statistics</string>
+    <string name="stats_switch" translatable="false">Keep typing statistics</string>
+    <string name="stats_about" translatable="false">What is kept</string>
+    <string name="stats_explanation" translatable="false">How many letters and words you type each day, how fast you type, which words you use most, and which letters you often mix up.\n\nIt all stays on this device and is not part of backups. Passwords, e-mail and web addresses, and incognito fields are never counted.</string>
+    <string name="stats_today" translatable="false">Today</string>
+    <string name="stats_words" translatable="false">Words</string>
+    <string name="stats_letters" translatable="false">Letters</string>
+    <string name="stats_speed" translatable="false">Words per minute</string>
+    <string name="stats_no_speed" translatable="false">Not enough typing yet</string>
+    <string name="stats_empty_title" translatable="false">Nothing counted yet</string>
+    <string name="stats_empty" translatable="false">Type as usual. Your numbers show up here from the first word on, and the chart fills up day by day.</string>
+    <string name="stats_chart" translatable="false">Words per day, last 14 days</string>
+    <string name="stats_chart_best" translatable="false">Most words in a day: %1$s (%2$s)</string>
+    <string name="stats_chart_empty" translatable="false">No words in these days</string>
+    <string name="stats_top_words" translatable="false">Most used words</string>
+    <string name="stats_no_words" translatable="false">No words yet</string>
+    <string name="stats_typos" translatable="false">Most common typos</string>
+    <string name="stats_no_typos" translatable="false">No typos yet. One is counted when you delete a letter and type another one right away.</string>
+    <string name="stats_typo" translatable="false">Typed %1$s, meant %2$s</string>
+    <plurals name="stats_times" translatable="false">
+        <item quantity="one">%d time</item>
+        <item quantity="other">%d times</item>
+    </plurals>
+    <string name="stats_delete" translatable="false">Delete all statistics</string>
+    <string name="stats_delete_question" translatable="false">Delete everything that was counted so far? This cannot be undone.</string>
+    <string name="stats_off_title" translatable="false">Turn off statistics</string>
+    <string name="stats_off_question" translatable="false">Nothing more will be counted. Do you want to keep or delete what was counted so far? Deleting cannot be undone.</string>
+    <string name="stats_keep" translatable="false">Keep</string>
+</resources>

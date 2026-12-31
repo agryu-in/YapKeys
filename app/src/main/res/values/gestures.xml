@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="gesture_screen" translatable="false">Gestures</string>
+    <string name="gesture_two_fingers" translatable="false">Two fingers</string>
+    <string name="gesture_two_fingers_switch" translatable="false">Swipe with two fingers</string>
+    <string name="gesture_three_fingers" translatable="false">Three fingers</string>
+    <string name="gesture_three_fingers_switch" translatable="false">Swipe with three fingers</string>
+    <string name="gesture_switch_summary" translatable="false">Move the fingers together over the keys</string>
+    <string name="gesture_three_fingers_note" translatable="false">Some phones and tablets take a screenshot when you swipe with three fingers. If yours does, turn that off in Android\'s settings, or use two fingers here.</string>
+    <!-- fingers, then direction -->
+    <string name="gesture_swipe" translatable="false">%1$s: %2$s</string>
+    <string name="gesture_space_delete" translatable="false">Space bar and delete key</string>
+</resources>

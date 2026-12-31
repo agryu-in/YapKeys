@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="voice_settings" translatable="false">Voice typing</string>
+    <string name="voice_microphone" translatable="false">Microphone</string>
+    <string name="voice_microphone_allowed" translatable="false">Allowed. Speech is recognized on this device and never recorded to a file.</string>
+    <string name="voice_microphone_missing" translatable="false">Tap to allow. Voice typing cannot work without it.</string>
+    <string name="voice_model" translatable="false">Speech model</string>
+    <string name="voice_model_installed" translatable="false">Installed. Tap to replace it with the model in another folder.</string>
+    <string name="voice_model_none" translatable="false">Tap and pick the folder with the model files (tokens.txt, encoder, decoder, joiner).</string>
+    <string name="voice_model_copying" translatable="false">Copying: %1$d of %2$d MB</string>
+    <string name="voice_model_checking" translatable="false">Checking the model…</string>
+    <string name="voice_model_ready" translatable="false">Installed and ready. You can delete the folder you picked.</string>
+    <string name="voice_model_failed" translatable="false">Not installed: %1$s</string>
+    <string name="voice_model_missing" translatable="false">this folder has no %1$s</string>
+    <string name="voice_model_no_space" translatable="false">%1$d MB of free space needed</string>
+    <string name="voice_listening" translatable="false">Listening…</string>
+    <string name="voice_recognizing" translatable="false">Writing…</string>
+    <string name="voice_cancel" translatable="false">Cancel voice typing</string>
+    <string name="voice_done" translatable="false">Done speaking</string>
+    <string name="voice_nothing_heard" translatable="false">Didn’t catch that</string>
+    <string name="voice_no_microphone" translatable="false">Microphone is off or in use</string>
+    <string name="voice_failed" translatable="false">Speech recognition failed</string>
+</resources>

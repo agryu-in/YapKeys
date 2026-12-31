@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- close, move and resize below the floating keyboard. Resize is at the right as it drags the bottom right corner. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layoutDirection="ltr"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/config_floating_handle_height">
+    <ImageView
+        android:id="@+id/close_handle"
+        android:layout_width="64dp"
+        android:layout_height="match_parent"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/floating_close"
+        android:scaleType="center"
+        android:src="@drawable/ic_close"/>
+    <ImageView
+        android:id="@+id/drag_handle"
+        android:layout_weight="1"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/floating_move"
+        android:scaleType="center"
+        android:src="@drawable/ic_floating_move"/>
+    <ImageView
+        android:id="@+id/resize_handle"
+        android:layout_width="64dp"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/floating_resize"
+        android:scaleType="center"
+        android:src="@drawable/ic_floating_resize"/>
+</LinearLayout>

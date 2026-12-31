@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="english_ime_name" translatable="false">YapKeys TRYOUT</string>
+    <string name="clipboard_provider_authority" translatable="false">dev.voicekeyboard.tryout.clipprovider</string>
+    <string name="gesture_data_provider_authority" translatable="false">dev.voicekeyboard.tryout.provider</string>
+</resources>

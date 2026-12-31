@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="design_title" translatable="false">Design</string>
+    <string name="design_themes" translatable="false">Themes</string>
+    <string name="design_colors" translatable="false">Colours</string>
+    <string name="design_keys" translatable="false">Keys</string>
+    <string name="design_effects" translatable="false">Effects</string>
+    <string name="design_layout" translatable="false">Layout</string>
+    <string name="design_text" translatable="false">Text and icons</string>
+    <string name="design_pictures" translatable="false">Your pictures and styles</string>
+    <string name="design_pictures_day" translatable="false">Your pictures and styles, by day</string>
+    <string name="design_pictures_night" translatable="false">Your pictures and styles, at night</string>
+    <string name="design_ready" translatable="false">Ready-made designs</string>
+    <string name="design_ready_note" translatable="false">They also bring key effects and corners. Everything can be changed afterwards.</string>
+    <string name="design_plain" translatable="false">Plain colours</string>
+    <string name="design_palettes" translatable="false">Colours from this picture</string>
+    <string name="design_palette" translatable="false">Colour set %d</string>
+    <string name="design_background" translatable="false">Background</string>
+    <string name="design_effect" translatable="false">A pressed key shows</string>
+    <string name="design_effect_none" translatable="false">Nothing</string>
+    <string name="design_effect_web" translatable="false">Spider web</string>
+    <string name="design_effect_ripple" translatable="false">Ripple</string>
+    <string name="design_effect_glow" translatable="false">Glow</string>
+    <string name="design_effect_border" translatable="false">Border</string>
+    <string name="design_effect_sparks" translatable="false">Sparks</string>
+    <string name="design_effect_color" translatable="false">Colour of the effect</string>
+    <string name="design_accent" translatable="false">Colour of the enter key</string>
+    <string name="design_other_color" translatable="false">Another colour</string>
+    <string name="design_motion" translatable="false">A pressed key</string>
+    <string name="design_motion_none" translatable="false">Stands still</string>
+    <string name="design_motion_shrink" translatable="false">Shrinks</string>
+    <string name="design_motion_tilt" translatable="false">Tilts</string>
+    <string name="design_motion_bounce" translatable="false">Bounces</string>
+    <string name="design_try_keys" translatable="false">Tap keys on the keyboard to see it.</string>
+    <string name="design_motion_off" translatable="false">Android’s animations are turned off on this device, so keys do not move.</string>
+    <string name="design_tap_part" translatable="false">Tap a key or the top bar to colour it</string>
+    <string name="design_reset_question" translatable="false">Go back to your first look? This resets the theme choice, sizes, effects, layout and microphone place. Your pictures and saved styles stay.</string>
+</resources>
