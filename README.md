@@ -5,8 +5,8 @@ An Android keyboard with **offline voice typing**. You talk, it types, and nothi
 YapKeys is based on [HeliBoard](https://github.com/HeliBorg/HeliBoard) 4.1. The changes were made in December 2026. It is a separate project and not made or supported by the HeliBoard team, so please report problems [here](https://github.com/agryu-in/YapKeys/issues), not there.
 
 <p>
-<img src="docs/design-web.png" width="49%" alt="The Design page with the Web design, a spider web on the pressed space bar">
-<img src="docs/design-honey.png" width="49%" alt="The Design page with the Honey design">
+<img src="docs/design-colours.png" width="49%" alt="Colouring the letter keys with a grid of shades beside the live keyboard">
+<img src="docs/design-web.png" width="49%" alt="Ready-made designs, and a spider web on the pressed space bar">
 </p>
 
 ## Download
@@ -15,8 +15,8 @@ Both versions are on the [releases page](https://github.com/agryu-in/YapKeys/rel
 
 | File | For whom |
 | --- | --- |
-| **YapKeys-1.0-android.apk** | Everyone. The complete keyboard for phones and tablets. |
-| **YapKeys-1.0-termux.apk** | People who run Linux programs on their device with [Termux:X11](https://github.com/termux/termux-x11). The same keyboard, plus the part that works with the Linux desktop. |
+| **YapKeys-1.1-android.apk** | Everyone. The complete keyboard for phones and tablets. |
+| **YapKeys-1.1-termux.apk** | People who run Linux programs on their device with [Termux:X11](https://github.com/termux/termux-x11). The same keyboard, plus the part that works with the Linux desktop. |
 
 They need Android 8 or newer and a 64-bit ARM device (arm64-v8a), which most phones of the last years are. They have different app IDs, so they can be installed next to each other.
 
@@ -50,7 +50,7 @@ Voice typing needs roughly 800 MB of free memory while it works. On a OnePlus Pa
 
 - Offline voice typing from the top bar or next to the space bar
 - Floating keyboard with one size for portrait and landscape, to move and resize
-- Design page with a live keyboard: tap a part to recolour it, colour groups or single keys, eight ready-made designs, themes from your own pictures with matching colours, see-through keys, saved styles
+- Design page with a live keyboard: tap a part to recolour it, with a grid of 77 shades or the full spectrum, for groups or single keys, eight ready-made designs, themes from your own pictures with matching colours, see-through keys, saved styles
 - Press effects (spider web, ripple, glow, border, sparks) and key motion
 - Space bar as a touchpad: the swipe starts wherever you touch it
 - Two and three finger swipes for undo, redo, copy, paste and more
@@ -108,10 +108,6 @@ The first builds the Android version, the second the Termux version. The APKs ar
 
 ## Licence and credits
 
-YapKeys is free software under the [GNU GPL v3](LICENSE), like HeliBoard. Parts from the Android Open Source Project are under the [Apache License 2.0](LICENSE-Apache-2.0), and the icon is under [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0).
+YapKeys is free software under the [GNU General Public License v3.0](LICENSE). You may use, change and share it, also commercially. If you share a changed version, you have to publish its source code under the same licence and keep the notices.
 
-Thanks to:
-
-- [HeliBoard](https://github.com/HeliBorg/HeliBoard), [OpenBoard](https://github.com/openboard-team/openboard) and [AOSP](https://source.android.com/), whose work this keyboard stands on
-- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache 2.0)
-- NVIDIA for the Parakeet model (CC BY 4.0)
+It stands on the work of others, above all [HeliBoard](https://github.com/HeliBorg/HeliBoard), [OpenBoard](https://github.com/openboard-team/openboard) and the [Android Open Source Project](https://source.android.com/) for the keyboard, [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) for speech recognition and NVIDIA for the Parakeet model. The complete list with all licences is in [THIRD-PARTY.md](THIRD-PARTY.md), and in the app under **About → Credits**.

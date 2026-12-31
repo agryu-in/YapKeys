@@ -34,4 +34,6 @@
     <string name="learn_words_about" translatable="false">New words, names, short forms and your own spellings are suggested after you typed them twice and saved in your personal dictionary after three times, or at once if you tap them above the keys. To remove a word, hold it above the keys and tap the bin.</string>
     <string name="emoji_search_clear" translatable="false">Clear the search</string>
     <string name="emoji_search_no_dictionary" translatable="false">Searching needs an emoji dictionary, see Dictionaries</string>
+    <string name="about_credits" translatable="false">Credits</string>
+    <string name="about_credits_description" translatable="false">The people and projects YapKeys is built on</string>
 </resources>

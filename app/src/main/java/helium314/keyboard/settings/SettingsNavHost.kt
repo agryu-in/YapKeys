@@ -225,7 +225,7 @@ private fun SettingsTabs(navController: NavHostController) {
             ).forEach { (destination, name, icon) ->
                 val selected = tab == destination
                 Row(
-                    Modifier.clip(RoundedCornerShape(30.dp)).background(if (selected) scheme.primary else Color.Transparent)
+                    Modifier.clip(RoundedCornerShape(30.dp)).background(if (selected) scheme.onBackground.copy(alpha = 0.14f) else Color.Transparent)
                         .selectable(selected, role = Role.Tab) {
                             if (route != destination) navController.navigate(destination) {
                                 popUpTo(SettingsDestination.Settings) { inclusive = destination == SettingsDestination.Settings }
@@ -234,7 +234,7 @@ private fun SettingsTabs(navController: NavHostController) {
                         }.heightIn(min = 48.dp).padding(horizontal = 18.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    val color = if (selected) scheme.onPrimary else scheme.onBackground
+                    val color = scheme.onBackground.copy(alpha = if (selected) 1f else 0.75f)
                     Icon(painterResource(icon), stringResource(name), Modifier.size(24.dp), tint = color)
                     if (selected || !narrow) Text(stringResource(name), color = color, style = MaterialTheme.typography.labelLarge)
                 }

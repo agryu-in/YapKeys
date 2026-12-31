@@ -17,8 +17,8 @@ android {
         applicationId = "dev.voicekeyboard"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4128
-        versionName = "1.0"
+        versionCode = 4129
+        versionName = "1.1"
         buildConfigField("boolean", "TERMUX", "true") // works with Linux programs in Termux:X11
         ndk {
             abiFilters.clear()
@@ -170,7 +170,6 @@ dependencies {
     "debugNoMinifyImplementation"("androidx.compose.ui:ui-tooling")
     implementation("androidx.navigation:navigation-compose:2.9.8")
     implementation("sh.calvin.reorderable:reorderable:3.1.0") // for easier re-ordering
-    implementation("com.github.skydoves:colorpicker-compose:1.1.3") // for user-defined colors
 
     // test
     testImplementation(kotlin("test"))

@@ -5,7 +5,6 @@
     <string name="paint_tap_note" translatable="false">Tap a key or the top bar on the keyboard, or choose here what to colour.</string>
     <string name="paint_one_key" translatable="false">Key %s</string>
     <string name="paint_some_keys" translatable="false">Keys %s</string>
-    <string name="paint_whole_group" translatable="false">Whole group</string>
     <string name="paint_single_keys" translatable="false">Single keys</string>
     <string name="paint_wasd" translatable="false">W A S D</string>
     <string name="paint_vowels" translatable="false">Vowels</string>
@@ -38,8 +37,7 @@
 
     <string name="paint_from_picture" translatable="false">From the picture</string>
     <string name="paint_last_used" translatable="false">Last used</string>
-    <string name="paint_more_colors" translatable="false">More colours</string>
-    <string name="paint_color_code" translatable="false">Colour %s</string>
+    <string name="paint_color_code" translatable="false">Colour number %s</string>
     <string name="paint_transparency_note" translatable="false">Key transparency does not apply to keys with a colour of their own.</string>
     <string name="paint_popup_note" translatable="false">Pop-ups show on the real keyboard, not in this preview.</string>
     <string name="paint_usual" translatable="false">Usual colour</string>
@@ -48,13 +46,7 @@
     <string name="paint_reset" translatable="false">Reset all</string>
     <string name="paint_reset_question" translatable="false">Remove all colours you gave to parts and keys of this theme?</string>
 
-    <string name="paint_white" translatable="false">White</string>
-    <string name="paint_light_grey" translatable="false">Light grey</string>
     <string name="paint_grey" translatable="false">Grey</string>
-    <string name="paint_dark_grey" translatable="false">Dark grey</string>
-    <string name="paint_black" translatable="false">Black</string>
-    <string name="paint_cream" translatable="false">Cream</string>
-    <string name="paint_brown" translatable="false">Brown</string>
     <string name="paint_red" translatable="false">Red</string>
     <string name="paint_orange" translatable="false">Orange</string>
     <string name="paint_yellow" translatable="false">Yellow</string>
@@ -63,7 +55,14 @@
     <string name="paint_teal" translatable="false">Teal</string>
     <string name="paint_sky" translatable="false">Sky blue</string>
     <string name="paint_blue" translatable="false">Blue</string>
-    <string name="paint_navy" translatable="false">Navy</string>
     <string name="paint_purple" translatable="false">Purple</string>
     <string name="paint_pink" translatable="false">Pink</string>
+    <string name="paint_groups" translatable="false">Groups</string>
+    <string name="paint_shades" translatable="false">Shades</string>
+    <string name="paint_spectrum" translatable="false">Spectrum</string>
+    <string name="paint_shade" translatable="false">%1$s, shade %2$d</string>
+    <string name="paint_field" translatable="false">Strength and brightness, now number %s</string>
+    <string name="paint_hue" translatable="false">Hue</string>
+    <string name="paint_opacity" translatable="false">Opacity</string>
+    <string name="paint_code" translatable="false">Colour code</string>
 </resources>

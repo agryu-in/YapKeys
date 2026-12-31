@@ -26,7 +26,6 @@
     <string name="design_effect_sparks" translatable="false">Sparks</string>
     <string name="design_effect_color" translatable="false">Colour of the effect</string>
     <string name="design_accent" translatable="false">Colour of the enter key</string>
-    <string name="design_other_color" translatable="false">Another colour</string>
     <string name="design_motion" translatable="false">A pressed key</string>
     <string name="design_motion_none" translatable="false">Stands still</string>
     <string name="design_motion_shrink" translatable="false">Shrinks</string>
@@ -36,4 +35,5 @@
     <string name="design_motion_off" translatable="false">Android’s animations are turned off on this device, so keys do not move.</string>
     <string name="design_tap_part" translatable="false">Tap a key or the top bar to colour it</string>
     <string name="design_reset_question" translatable="false">Go back to your first look? This resets the theme choice, sizes, effects, layout and microphone place. Your pictures and saved styles stay.</string>
+    <string name="design_own_color" translatable="false">Own colour</string>
 </resources>

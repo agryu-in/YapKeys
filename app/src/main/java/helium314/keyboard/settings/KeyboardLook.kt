@@ -98,7 +98,7 @@ fun colorSchemeFor(background: Color, text: Color, accent: Color): ColorScheme {
 
 private const val MIN_TEXT_CONTRAST = 4.5
 private const val MIN_ACCENT_CONTRAST = 3.0
-private const val PANE_ALPHA = 0.1f
+private const val PANE_ALPHA = 0.07f
 private const val MELT_MS = 450
 val PANE_SHAPE = RoundedCornerShape(22.dp)
 /** lines get hard to read when they are longer */
@@ -108,7 +108,7 @@ val CONTENT_WIDTH = 860.dp
 @Composable
 fun Modifier.pane(shape: RoundedCornerShape = PANE_SHAPE): Modifier {
     val ink = MaterialTheme.colorScheme.onBackground
-    return clip(shape).background(ink.copy(alpha = PANE_ALPHA)).border(1.dp, ink.copy(alpha = 0.18f), shape)
+    return clip(shape).background(ink.copy(alpha = PANE_ALPHA)).border(1.dp, ink.copy(alpha = 0.08f), shape)
 }
 
 @Composable
@@ -140,16 +140,16 @@ fun KeyboardLookTheme(content: @Composable () -> Unit) {
         displayMedium = type.displayMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
         headlineLarge = type.headlineLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
         titleLarge = type.titleLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 24.sp),
-        titleMedium = type.titleMedium.copy(fontWeight = FontWeight.Bold, fontSize = 17.sp),
-        titleSmall = type.titleSmall.copy(fontWeight = FontWeight.Bold, fontSize = 15.sp),
+        titleMedium = type.titleMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 16.sp),
+        titleSmall = type.titleSmall.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp),
     )) {
         Box(Modifier.fillMaxSize().background(background)) {
             look.picture?.let { Image(it, null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
             Box(Modifier.matchParentSize().drawBehind {
                 // over a picture, enough of its own color that text stays readable
-                if (look.picture != null) drawRect(background.copy(alpha = 0.72f))
-                drawRect(Brush.radialGradient(listOf(accent.copy(alpha = 0.42f), Color.Transparent), Offset(size.width, 0f), size.maxDimension * 0.62f))
-                drawRect(Brush.radialGradient(listOf(functional.copy(alpha = 0.8f), Color.Transparent), Offset(0f, size.height), size.maxDimension * 0.6f))
+                if (look.picture != null) drawRect(background.copy(alpha = 0.8f))
+                drawRect(Brush.radialGradient(listOf(accent.copy(alpha = 0.16f), Color.Transparent), Offset(size.width, 0f), size.maxDimension * 0.62f))
+                drawRect(Brush.radialGradient(listOf(functional.copy(alpha = 0.35f), Color.Transparent), Offset(0f, size.height), size.maxDimension * 0.6f))
             })
             CompositionLocalProvider(LocalContentColor provides scheme.onBackground) { content() }
         }

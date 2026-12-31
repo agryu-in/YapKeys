@@ -1,9 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings.design
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import android.animation.ValueAnimator
 import androidx.annotation.StringRes
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -32,8 +37,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -75,7 +78,6 @@ import helium314.keyboard.settings.SearchSettingsScreen
 import helium314.keyboard.settings.SettingsActivity
 import helium314.keyboard.settings.SettingsWithoutKey
 import helium314.keyboard.settings.TryKeyboardState
-import helium314.keyboard.settings.dialogs.ColorPickerDialog
 import helium314.keyboard.settings.pane
 import helium314.keyboard.settings.preferences.PreferenceCategory
 
@@ -139,7 +141,20 @@ private fun SectionTabs(open: String, onOpen: (String) -> Unit) {
     val list = rememberLazyListState()
     LaunchedEffect(open) { list.animateScrollToItem(DesignSection.names.indexOfFirst { it.first == open }) }
     LazyRow(Modifier.fillMaxWidth(), list, PaddingValues(horizontal = 12.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(DesignSection.names) { (section, name) -> Chip(stringResource(name), section == open) { onOpen(section) } }
+        items(DesignSection.names) { (section, name) -> SectionTab(stringResource(name), section == open) { onOpen(section) } }
+    }
+}
+
+/** plain words, the open one is strong and underlined */
+@Composable
+private fun SectionTab(name: String, selected: Boolean, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Column(
+        Modifier.clip(RoundedCornerShape(12.dp)).selectable(selected, role = Role.Tab, onClick = onClick).heightIn(min = 48.dp).width(IntrinsicSize.Max).padding(horizontal = 10.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(name, style = MaterialTheme.typography.titleSmall, color = if (selected) scheme.onSurface else scheme.onSurface.copy(alpha = 0.7f))
+        Box(Modifier.padding(top = 5.dp).fillMaxWidth().height(2.dp).background(if (selected) scheme.primary else Color.Transparent, CircleShape))
     }
 }
 
@@ -270,27 +285,13 @@ private fun EffectsSection() {
 private fun <T> ChipRow(options: List<T>, selected: T, name: (T) -> Int, onSelect: (T) -> Unit) =
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { options.forEach { Chip(stringResource(name(it)), it == selected) { onSelect(it); updateKeyboard() } } }
 
-@Composable
-internal fun Chip(name: String, selected: Boolean, onClick: () -> Unit) = FilterChip(
-    selected, onClick, { Text(name) }, Modifier.heightIn(min = 40.dp), shape = RoundedCornerShape(24.dp),
-    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary),
-    border = FilterChipDefaults.filterChipBorder(true, selected, borderColor = MaterialTheme.colorScheme.outline)
-)
-
 /** 0 is the accent color of the theme */
 @Composable
 private fun EffectColors(selected: Int, onSelect: (Int) -> Unit) {
-    var showPicker by remember { mutableStateOf(false) }
-    val accent = Settings.getValues().mColors.get(ColorType.ACTION_KEY_BACKGROUND)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Swatch(accent, stringResource(R.string.design_accent), selected == 0) { onSelect(0) }
-        BASIC_COLORS.forEach { (name, color) -> Swatch(color, stringResource(name), color == selected) { onSelect(color) } }
-        if (selected != 0 && BASIC_COLORS.none { it.second == selected })
-            Swatch(selected, stringResource(R.string.paint_color_code, "#%06X".format(selected and 0xFFFFFF)), true) { showPicker = true }
-        Chip(stringResource(R.string.design_other_color), false) { showPicker = true }
+    Segmented(listOf(R.string.design_accent to true, R.string.design_own_color to false), selected == 0) {
+        onSelect(if (it) 0 else Settings.getValues().mColors.get(ColorType.ACTION_KEY_BACKGROUND) or (0xFF shl 24))
     }
-    if (showPicker)
-        ColorPickerDialog({ showPicker = false }, if (selected == 0) accent else selected, stringResource(R.string.design_effect_color), false, {}) { onSelect(it) }
+    if (selected != 0) ColorStudio(selected, Modifier.padding(top = 14.dp, bottom = 6.dp)) { onSelect(it) }
 }
 
 @Composable

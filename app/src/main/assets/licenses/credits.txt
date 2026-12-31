@@ -1,0 +1,23 @@
+YapKeys is free software under the GNU General Public License v3.0. The source code is on github.com/agryu-in/YapKeys.
+
+The keyboard
+HeliBoard 4.1 and its contributors, the base of YapKeys (GPL 3.0)
+OpenBoard, the base of HeliBoard (GPL 3.0)
+AOSP Keyboard by The Android Open Source Project (Apache 2.0)
+LineageOS, Simple Keyboard, Indic Keyboard and FlorisBoard, from which HeliBoard took parts
+App icon by Fabian OvrWrt and The Eclectic Dyslexic (CC BY-SA 4.0)
+
+Speech recognition
+sherpa-onnx and the Kaldi libraries by the k2-fsa project (Apache 2.0)
+ONNX Runtime by Microsoft (MIT)
+OpenFst by Google (Apache 2.0)
+eSpeak NG and piper-phonemize (GPL 3.0)
+Eigen (MPL 2.0)
+JSON for Modern C++ by Niels Lohmann, utf8proc (MIT)
+KISS FFT by Mark Borgerding, hclust-cpp (BSD)
+Speech model, downloaded separately: Parakeet TDT 0.6B v3 by NVIDIA (CC BY 4.0)
+
+Android libraries
+AndroidX, Jetpack Compose, Kotlin, Material icons, Reorderable (Apache 2.0)
+
+The licence texts are part of the source code and of this app.

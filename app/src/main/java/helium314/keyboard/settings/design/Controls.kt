@@ -1,6 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings.design
 
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import helium314.keyboard.settings.pane
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,7 +33,6 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -108,18 +121,46 @@ internal fun updateKeyboard() = KeyboardSwitcher.getInstance().setThemeNeedsRelo
 
 @Composable
 internal fun <T> Choice(title: Int, options: List<Pair<Int, T>>, selected: T, onSelect: (T) -> Unit) = LabeledRow(title) {
-    options.forEach { (name, value) ->
-        FilterChip(selected = value == selected, onClick = { onSelect(value); updateKeyboard() }, label = { Text(stringResource(name)) },
-            shape = RoundedCornerShape(24.dp), modifier = Modifier.heightIn(min = 40.dp),
-            colors = FilterChipDefaults.filterChipColors(
-                selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary
-            ), border = FilterChipDefaults.filterChipBorder(true, value == selected, borderColor = MaterialTheme.colorScheme.outline))
+    Segmented(options, selected) { onSelect(it); updateKeyboard() }
+}
+
+/** a few options of which one is on, in one quiet bar */
+@Composable
+internal fun <T> Segmented(options: List<Pair<Int, T>>, selected: T, modifier: Modifier = Modifier, onSelect: (T) -> Unit) {
+    val ink = MaterialTheme.colorScheme.onSurface
+    Row(modifier.clip(SEGMENTS).background(ink.copy(alpha = 0.07f)).padding(3.dp).selectableGroup()) {
+        options.forEach { (name, value) ->
+            val on = value == selected
+            val back by animateColorAsState(ink.copy(alpha = if (on) 0.92f else 0f), label = "segment")
+            Box(
+                Modifier.clip(SEGMENT).background(back).selectable(on, role = Role.RadioButton) { onSelect(value) }.heightIn(min = 38.dp).padding(horizontal = 18.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(stringResource(name), style = MaterialTheme.typography.labelLarge, color = if (on) MaterialTheme.colorScheme.surface.copy(alpha = 1f) else ink)
+            }
+        }
     }
+}
+
+private val SEGMENTS = RoundedCornerShape(14.dp)
+private val SEGMENT = RoundedCornerShape(11.dp)
+
+/** one of several options that need more room than a [Segmented] bar */
+@Composable
+internal fun Chip(name: String, selected: Boolean, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    FilterChip(
+        selected, onClick, { Text(name) }, Modifier.heightIn(min = 40.dp), shape = RoundedCornerShape(12.dp), border = null,
+        colors = FilterChipDefaults.filterChipColors(
+            containerColor = scheme.onSurface.copy(alpha = 0.07f), labelColor = scheme.onSurface,
+            selectedContainerColor = scheme.onSurface.copy(alpha = 0.92f), selectedLabelColor = scheme.surface.copy(alpha = 1f)
+        )
+    )
 }
 
 @Composable
 internal fun LabeledRow(title: Int, content: @Composable () -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
-    Text(stringResource(title), Modifier.width(LABEL_WIDTH).padding(end = 8.dp))
+    Text(stringResource(title), Modifier.width(labelWidth).padding(end = 8.dp))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { content() }
 }
 
@@ -133,17 +174,29 @@ internal fun PrefSlider(title: Int, key: String, default: Float, range: IntRange
 internal fun SizeSlider(title: Int, value: Float, range: IntRange, onChange: (Float) -> Unit) {
     val name = stringResource(title)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(name, Modifier.width(LABEL_WIDTH).padding(end = 8.dp))
-        Slider(
-            value = value,
-            onValueChange = { if (it.roundToInt() != value.roundToInt()) onChange(it.roundToInt().toFloat()) },
-            onValueChangeFinished = ::updateKeyboard,
-            valueRange = range.first.toFloat()..range.last.toFloat(),
-            modifier = Modifier.weight(1f).semantics { contentDescription = name }
-        )
-        Text("${value.roundToInt()}", Modifier.widthIn(min = 40.dp).padding(start = 12.dp))
+        Text(name, Modifier.width(labelWidth).padding(end = 8.dp))
+        FineSlider(value, range, name, Modifier.weight(1f), ::updateKeyboard) { if (it.roundToInt() != value.roundToInt()) onChange(it.roundToInt().toFloat()) }
+        Text("${value.roundToInt()}", Modifier.width(44.dp), textAlign = TextAlign.End, style = LocalTextStyle.current.copy(fontFeatureSettings = "tnum"))
     }
 }
 
-internal val LABEL_WIDTH = 120.dp
+/** Material's own slider with a slim line and a round handle */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun FineSlider(value: Float, range: IntRange, name: String, modifier: Modifier, onDone: () -> Unit, onChange: (Float) -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Slider(
+        value, onChange, modifier.semantics { contentDescription = name }, onValueChangeFinished = onDone, valueRange = range.first.toFloat()..range.last.toFloat(),
+        thumb = { Box(Modifier.size(20.dp).shadow(2.dp, CircleShape).background(scheme.primary, CircleShape)) },
+        track = {
+            SliderDefaults.Track(
+                it, Modifier.height(4.dp), drawStopIndicator = null, thumbTrackGapSize = 0.dp, trackInsideCornerSize = 0.dp,
+                colors = SliderDefaults.colors(activeTrackColor = scheme.primary, inactiveTrackColor = scheme.onSurface.copy(alpha = 0.16f))
+            )
+        }
+    )
+}
+
+/** room for the longest names in one line, where there is room */
+private val labelWidth @Composable get() = if (LocalConfiguration.current.screenWidthDp >= 840) 168.dp else 120.dp
 

@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings.screens
 
+import helium314.keyboard.settings.dialogs.ThreeButtonAlertDialog
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Context
@@ -56,7 +61,7 @@ fun AboutScreen(
         SettingsWithoutKey.LICENSE,
         SettingsWithoutKey.HIDDEN_FEATURES,
         SettingsWithoutKey.GITHUB_WIKI,
-        SettingsWithoutKey.COMMUNITY_LINKS,
+        SettingsWithoutKey.CREDITS,
         SettingsWithoutKey.GITHUB,
         SettingsWithoutKey.SAVE_LOG,
     )
@@ -146,20 +151,20 @@ fun createAboutSettings(context: Context) = listOf(
             icon = R.drawable.ic_settings_about_wiki
         )
     },
-    Setting(context, SettingsWithoutKey.COMMUNITY_LINKS, R.string.about_community_links, R.string.about_community_links_description) {
+    Setting(context, SettingsWithoutKey.CREDITS, R.string.about_credits, R.string.about_credits_description) {
         val ctx = LocalContext.current
-        Preference(
-            name = it.title,
-            description = it.description,
-            onClick = {
-                val intent = Intent()
-                intent.data = Links.COMMUNITY_LINKS.toUri()
-                intent.action = Intent.ACTION_VIEW
-                ctx.startActivity(intent)
-            },
-            icon = R.drawable.ic_settings_about_community
+        var show by rememberSaveable { mutableStateOf(false) }
+        Preference(it.title, { show = true }, description = it.description, icon = R.drawable.ic_settings_about_community)
+        if (show) ThreeButtonAlertDialog(
+            onDismissRequest = { show = false },
+            onConfirmed = { },
+            title = { Text(it.title) },
+            content = { Text(remember { ctx.assets.open("licenses/credits.txt").bufferedReader().use { file -> file.readText() } }, style = MaterialTheme.typography.bodyMedium) },
+            scrollContent = true,
+            confirmButtonText = null,
+            cancelButtonText = stringResource(R.string.dialog_close),
         )
-     },
+    },
     Setting(context, SettingsWithoutKey.GITHUB, R.string.about_github_link) {
         val ctx = LocalContext.current
         Preference(
